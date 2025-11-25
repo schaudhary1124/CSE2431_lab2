@@ -1,0 +1,32 @@
+Campus Cloud Computing Center - Task Scheduler
+Student(s): Saurav Chaudhary
+Date: 10/20/2025
+
+Implementation Summary:
+Brief description of approach and key design decisions (queue design, signaling,preemption)...
+- A circular buffer is used as the shared ready queue, which is protected by a global mutex(rq_mtx).
+- A global variable "clock_time" tracks simulated time. It is incremented only by the job threads while holding the mutex after CPU work is completed.
+- Only RR has a preemptive policy, using the time (quantum = 3). The job thread updates remain after a slice, the scheduler checks remain>0 to decide whether to requeue the job.
+- FCFS, SJF, and PRI are non-preemptive. The scheduler gives the entire remaining burst to the selected job, which runs to completion before the scheduler is signaled.
+
+Algorithm Performance Comparison:
+
+| Algorithm | Avg Wait  | Avg Turnaround  | Avg Response  | Best For            |
+_________________________________________________________________________________
+| FCFS      | 4.28s     | 5.17s           | 4.28s         | BATCH               |
+| SJF       | 2.43s     | 3.33s           | 2.43s         | Overall Efficiency  |
+| RR        | 1.44s     | 5.37s           | 1.44s         | WEB/Fairness        |
+| PRI       | 3.34s     | 4.23s           | 3.34s         | REALTIME            |
+
+Key Findings:
+Best for WEB: Round Robin       Because: RR ensures that short, interactive WEB jobs quickly recive CPU access due to preemption, reducing wait time.
+Best for BATCH: FCFS            Because: FCFS minimizes context switching by letting each long job run to completion once it is started.
+Best for REALTIME: Priority     Because: PRI is designind to handle time sensitive tasks, which either run upon arrival or waiting only for furrently running job.
+Most Fair Overall: Round Robin  Because: RR has the lowest system-wide ART(1.44) and prevents starvation for long jobs by guaranteeing CPU time. Turnaround time is poor(contex switching)
+
+Synchronization Design:
+- The global mutex (rq_mtx) protects all shared state, including the ready queue(rq), global clock(clock_time), and the job counters.
+- The scheduler wakes a specific job using its private condition variable (j->cv). Makes sure only intended job is dispatched.
+- The job thread signals the global "sched_cv" after finishing its slice or completing the job entirely.
+- Scheduler uses "pthread_cond_wait(&sched_cv, &rq_mtx) to block until the running job yields the CPU
+- The "rq_not_empty" CV is used by arriving jobs to wake the scheduler if the ready queue is empty, preventing busy-waiting.

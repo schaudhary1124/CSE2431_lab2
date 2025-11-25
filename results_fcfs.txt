@@ -1,0 +1,63 @@
+OSU Campus Cloud Computing Center - Task Scheduler
+Algorithm: FCFS
+Simulating 12 computational jobs...
+[0.0] BATCH Job 0 submitted (P3, Burst 15)
+[0.0] REALTIME Job 6 submitted (P1, Burst 5)
+[0.0] BATCH Job 0 started execution
+[0.1] WEB Job 3 submitted (P2, Burst 3)
+[0.1] STUDENT Job 9 submitted (P4, Burst 8)
+[0.2] BATCH Job 1 submitted (P3, Burst 20)
+[0.2] REALTIME Job 7 submitted (P1, Burst 3)
+[0.3] WEB Job 4 submitted (P2, Burst 2)
+[0.3] STUDENT Job 10 submitted (P4, Burst 6)
+[0.4] WEB Job 5 submitted (P2, Burst 4)
+[0.5] BATCH Job 2 submitted (P3, Burst 25)
+[0.6] REALTIME Job 8 submitted (P1, Burst 4)
+[0.7] STUDENT Job 11 submitted (P4, Burst 12)
+[1.5] BATCH Job 0 completed
+[1.5] REALTIME Job 6 started execution
+[2.0] REALTIME Job 6 completed
+[2.0] WEB Job 3 started execution
+[2.3] WEB Job 3 completed
+[2.3] STUDENT Job 9 started execution
+[3.1] STUDENT Job 9 completed
+[3.1] BATCH Job 1 started execution
+[5.1] BATCH Job 1 completed
+[5.1] REALTIME Job 7 started execution
+[5.4] REALTIME Job 7 completed
+[5.4] WEB Job 4 started execution
+[5.6] WEB Job 4 completed
+[5.6] STUDENT Job 10 started execution
+[6.2] STUDENT Job 10 completed
+[6.2] WEB Job 5 started execution
+[6.6] WEB Job 5 completed
+[6.6] BATCH Job 2 started execution
+[9.1] BATCH Job 2 completed
+[9.1] REALTIME Job 8 started execution
+[9.5] REALTIME Job 8 completed
+[9.5] STUDENT Job 11 started execution
+[10.7] STUDENT Job 11 completed
+
+Results for FCFS Scheduling:
+JobID	Type		Arrival	Burst	Pri	Start	Finish	Wait	Turn	Resp
+0	BATCH		0	15	3	0	15	0	15	0
+1	BATCH		2	20	3	31	51	29	49	29
+2	BATCH		5	25	3	66	91	61	86	61
+3	WEB		1	3	2	20	23	19	22	19
+4	WEB		3	2	2	54	56	51	53	51
+5	WEB		4	4	2	62	66	58	62	58
+6	REALTIME	0	5	1	15	20	15	20	15
+7	REALTIME	2	3	1	51	54	49	52	49
+8	REALTIME	6	4	1	91	95	85	89	85
+9	STUDENT		1	8	4	23	31	22	30	22
+10	STUDENT		3	6	4	56	62	53	59	53
+11	STUDENT		7	12	4	95	107	88	100	88
+
+=== Averages ===
+Averages: Wait=4.42 Turn=5.31 Resp=4.42
+
+=== Performance by Job Type ===
+BATCH: Avg Wait: 3.00s, Avg Response: 3.00s
+WEB: Avg Wait: 4.27s, Avg Response: 4.27s
+REALTIME: Avg Wait: 4.97s, Avg Response: 4.97s
+STUDENT: Avg Wait: 5.43s, Avg Response: 5.43s
